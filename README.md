@@ -12,6 +12,23 @@ A BASH based _launcher stub_ for Java based macOS Apps that works with both Appl
 🤔 ❓ If you have a _general question_ about how a feature works or would like to _share an idea_ or a _usecase for this project_, then please use the [GitHub Discussions Page](https://github.com/tofi86/universalJavaApplicationStub/discussions).
 
 
+About this fork
+---------------
+
+This is the [CSD Facility](https://github.com/laccore) fork of [tofi86/universalJavaApplicationStub](https://github.com/tofi86/universalJavaApplicationStub). The original repository has been archived and no longer receives updates, so this fork is where ongoing changes live. The links above still point to the original project's (read-only) issues, discussions and changelog.
+
+Changes in this fork:
+
+* **Native Apple Silicon and universal binaries.** The original project's pre-built binaries were compiled on an Intel CI runner and are x86_64 only. This fork adds [`build-universal.sh`](build-universal.sh), which compiles the stub with [`shc`](https://github.com/neurobin/shc) into:
+  * `universalJavaApplicationStub_arm64` (minimum macOS 11.0)
+  * `universalJavaApplicationStub_x86_64` (minimum macOS 10.10)
+  * `universalJavaApplicationStub_universal` (both of the above, combined with `lipo`)
+
+  Run it from the repo root with `./build-universal.sh [output-dir]` (the output directory defaults to `./build`). It requires `shc` (`brew install shc`) and the Xcode command line tools. After building, it runs each binary as a quick check.
+
+The stub script itself (`src/universalJavaApplicationStub`) is unchanged from the original 3.3.0 release.
+
+
 Why
 ---
 
@@ -205,6 +222,8 @@ Starting with macOS 10.15 Apple by default prevents access to _Protected Resourc
 When using `javax.swing.JFileChooser` in your application, which supports these kinds of security dialogs (interestingly `java.awt.FileDialog` does not!), you should use a compiled binary of the `universalJavaApplicationStub` script instead of the plain bash script. See [issue #85](https://github.com/tofi86/universalJavaApplicationStub/issues/85) for more details.
 
 Starting with version 3.1.0 we provide pre-built binaries on the [Releases page](https://github.com/tofi86/universalJavaApplicationStub/releases/) which are automatically compiled with [`shc`](https://github.com/neurobin/shc) via GitHub Actions CI.
+
+> **Fork note:** those pre-built binaries are x86_64 only. To get native arm64 or universal binaries, build them with [`build-universal.sh`](build-universal.sh) (see [About this fork](#about-this-fork)).
 
 Additionaly we recommend you set _Usage Description_ Plist keys as described further below.
 
