@@ -3,3 +3,6 @@
 # shc compiler
 *.x
 *.x.c
+
+# build-universal.sh output
+/build/
